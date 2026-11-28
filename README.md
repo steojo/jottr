@@ -23,6 +23,18 @@ To use it from any project, give your agent a skill or instruction that points a
 
 Going the other way, **Copy for agent** (`⌘⌥C`, or right-click a ticket) copies a prompt you can paste into your agent. It names the ticket and how to read it, and asks the agent to move the ticket along as it works.
 
+## Performance
+
+Measured on Jottr 0.1.0 on an M4 Pro Mac with macOS 27.2, with 146 tickets across 3 boards, a few minutes after launch, with nothing else changing Jottr's data:
+
+| | |
+|---|---|
+| Memory | About 100–130 MB in total. Jottr itself uses 30–36 MB; the rest is the WebKit processes that draw its windows: the main window (36–58 MB), the hidden quick capture box (15 MB), graphics (14 MB) and networking (5 MB). |
+| CPU at idle | Under 0.3% of one core |
+| Download | 4.4 MB DMG, 7.6 MB installed |
+
+Memory is each process's footprint, the figure Activity Monitor shows. Activity Monitor lists the WebKit processes separately, so Jottr alone looks smaller there. To measure it yourself, run `footprint` on `jottr` and the `com.apple.WebKit` processes that start when you open it.
+
 ## Develop
 
 ```sh
