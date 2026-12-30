@@ -23,7 +23,7 @@ export function LabelChips({ ids, labels, max = 3 }: { ids: string[]; labels: La
   if (applied.length === 0) return null;
   const hidden = applied.length - max;
   return (
-    <span className="flex shrink-0 items-center gap-1">
+    <span className="flex max-w-full shrink-0 flex-wrap items-center gap-1">
       {applied.slice(0, max).map((l) => (
         <LabelChip key={l.id} label={l} />
       ))}

@@ -485,7 +485,7 @@ function SortableCard({
   );
 }
 
-/** Project (if any), title up to two lines, then a meta row. */
+/** Project (if any), title up to two lines, a meta row, then the created and due dates. */
 function Card({
   ticket,
   project,
@@ -509,6 +509,15 @@ function Card({
   onPick?: (kind: PickerKind) => void;
 }) {
   const key = ticketKey(ticket);
+  const due = ticket.dueDate && (
+    <span
+      className={`ml-auto shrink-0 font-mono text-[11px] ${isOverdue(ticket) ? "text-status-error" : "text-fg-tertiary"}`}
+    >
+      {formatDue(ticket.dueDate)}
+    </span>
+  );
+  // The due date sits opposite the created date, or in the meta row when created dates are hidden.
+  const created = showCreated && ticket.createdAt !== null ? formatCreated(ticket.createdAt) : null;
   return (
     <div
       onClick={onClick}
@@ -531,7 +540,7 @@ function Card({
         </div>
       )}
       <p className={`line-clamp-2 leading-snug ${isFinished(ticket) ? "text-fg-tertiary" : ""}`}>{ticket.title}</p>
-      <div className="mt-2 flex items-center gap-2">
+      <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1.5">
         {onPick ? (
           <IconButton title="Change priority · P" onClick={() => onPick("priority")}>
             <PriorityIcon priority={ticket.priority} />
@@ -542,16 +551,13 @@ function Card({
         {key && <span className="font-mono text-[11px] text-fg-tertiary">{key}</span>}
         <LabelChips ids={ticket.labelIds} labels={labels} max={2} />
         {ticket.checklistTotal > 0 && <ChecklistProgress done={ticket.checklistDone} total={ticket.checklistTotal} />}
-        {ticket.dueDate && (
-          <span
-            className={`ml-auto font-mono text-[11px] ${isOverdue(ticket) ? "text-status-error" : "text-fg-tertiary"}`}
-          >
-            {formatDue(ticket.dueDate)}
-          </span>
-        )}
+        {!created && due}
       </div>
-      {showCreated && ticket.createdAt !== null && (
-        <p className="mt-1.5 text-[11px] text-fg-tertiary">Created {formatCreated(ticket.createdAt)}</p>
+      {created && (
+        <div className="mt-1.5 flex items-center gap-2 text-[11px] text-fg-tertiary">
+          <span className="truncate">Created {created}</span>
+          {due}
+        </div>
       )}
     </div>
   );
