@@ -36,4 +36,5 @@ jobs:
             For Apple Silicon Macs. Jottr isn't notarized yet, so macOS blocks the first launch: drag Jottr to Applications and open it, then go to System Settings → Privacy & Security and click Open Anyway.
           releaseDraft: true
           generateReleaseNotes: true
-          args: --target aarch64-apple-darwin
+          # Building only the DMG leaves no Jottr.app behind, which the action would also upload as a .tar.gz.
+          args: --target aarch64-apple-darwin --bundles dmg
